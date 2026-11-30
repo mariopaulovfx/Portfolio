@@ -58,6 +58,7 @@ Secciones de `index.html`, en orden: menú flotante (`header`) → hero (vídeo 
 - Es una web con mucho vídeo: optimizar todo archivo nuevo antes de añadirlo (ffmpeg está instalado).
 - Reels: MP4 H.264, máx. 1080×1920, `-movflags +faststart`, objetivo ≤ ~5 MB.
 - Horizontales: 1920×1080 a 60 fps, H.264 CRF 23 desde el máster 4K, objetivo ≤ ~5 MB.
+- Vídeos largos (más de 1 min): 1280×720, H.264 CRF 28, siempre por debajo de 50 MB.
 - Vídeo de fondo: sin audio, lo más ligero posible (se ve desenfocado).
 - Posters e imágenes: JPG ≤ ~150 KB; fotos de clientes de unos 300×300 px.
 - No borrar ni sobrescribir assets existentes sin preguntar.
