@@ -115,6 +115,19 @@
       .reels-track .reel-card { scroll-snap-align: start; }
       .reels-track .reel-card[data-clone="before"] { display: block; } /* lets swiping left loop too */
     }
+    /* Video format toggle (horizontal ⇄ vertical): the active option gets the green pill */
+    .format-btn { color: rgb(255 255 255 / 0.55); transition: color .2s, box-shadow .2s, background-color .2s; }
+    .format-btn:hover { color: #fff; }
+    .format-btn[aria-pressed="true"] {
+      color: #fff;
+      background-image: linear-gradient(to right, #2f9e5a, #2a7d4c);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
+    }
+    /* .grid would otherwise override the hidden attribute */
+    .video-view[hidden] { display: none !important; }
+    /* after the first switch, the newly shown view fades in */
+    .video-views.has-switched .video-view { animation: view-in .45s ease; }
+    @keyframes view-in { from { opacity: 0; transform: translateY(10px); } }
     /* ---------- Light theme (html.light). Dark stays the default. ----------
        The hero keeps its blue video backdrop; everything below it turns light. */
     html.light { --background: #f5f5f3; --foreground: #111; }
@@ -140,6 +153,10 @@
     html.light #lang-toggle:hover, html.light #theme-toggle:hover { background-color: rgb(0 0 0 / 0.1); }
     /* hero: SCROLL hint sits on the light area */
     html.light .text-white\/50 { color: #777; }
+    /* video format toggle */
+    html.light .video-format { background-color: #fff; box-shadow: 0 4px 14px rgb(0 0 0 / 0.05); }
+    html.light .format-btn[aria-pressed="false"] { color: #666; }
+    html.light .format-btn[aria-pressed="false"]:hover { color: #111; }
     /* cards */
     html.light .reel-card { background-color: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 0.06); }
     html.light .from-\[\#1c1c1c\] { background-image: linear-gradient(to bottom right, #fff, #fafafa); box-shadow: 0 8px 24px rgb(0 0 0 / 0.06); }
@@ -258,10 +275,58 @@
           <p class="text-[10px] font-bold tracking-[0.25em] text-accent">PORTAFOLIO</p>
           <h2 class="mt-5 md:mt-[30px] text-[42px] md:text-[60px] font-bold tracking-[-0.05em] leading-none">Mis mejores vídeos</h2>
         </div>
-        <p class="max-w-[380px] md:text-right text-[14px] leading-[22.5px] text-muted">Trabajos reales con los líderes de cada sector. Cada vídeo está pensado para maximizar retención, conectar con la audiencia y hacer crecer el canal.</p>
+        <div class="flex flex-col items-start md:items-end gap-5 md:gap-6">
+          <p class="max-w-[380px] md:text-right text-[14px] leading-[22.5px] text-muted">Trabajos reales con los líderes de cada sector. Cada vídeo está pensado para maximizar retención, conectar con la audiencia y hacer crecer el canal.</p>
+          <!-- format toggle: horizontal videos (default) ⇄ vertical reels -->
+          <div class="video-format inline-flex h-[40px] p-1 gap-1 rounded-full border border-white/15 bg-white/[0.04]" role="group" aria-label="Formato de vídeo">
+            <button type="button" data-format="horizontal" aria-pressed="true" class="format-btn h-full px-4 rounded-full flex items-center gap-2 text-[13px] font-semibold"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/></svg>Horizontal</button>
+            <button type="button" data-format="vertical" aria-pressed="false" class="format-btn h-full px-4 rounded-full flex items-center gap-2 text-[13px] font-semibold"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>Vertical</button>
+          </div>
+        </div>
       </div>
 
-      <div data-reveal style="--reveal-delay: 150ms" class="reels-viewport mt-10 md:mt-[74px]">
+      <div data-reveal style="--reveal-delay: 150ms" class="video-views mt-10 md:mt-[74px]">
+      <!-- HORIZONTAL (default view) -->
+      <div data-view="horizontal" class="video-view grid grid-cols-1 md:grid-cols-2 gap-[14px] sm:gap-4 lg:gap-6">
+        <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
+          <div class="reel relative aspect-video overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
+            <video src="videos/horizontal-cosmos.mp4" poster="videos/horizontal-cosmos.jpg" title="Cosmos — Inspiración cada mañana" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+            <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
+              <div class="absolute inset-0 bg-black/20"></div>
+              <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+            </div>
+            <button type="button" class="reel-fs absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/55 backdrop-blur border border-white/20 flex items-center justify-center text-white hover:bg-black/75 transition" aria-label="Ver en pantalla completa"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"/></svg></button>
+          </div>
+          <div class="px-5 pt-[22px] pb-[18px]">
+            <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-2 text-[10px] leading-none">
+              <span class="font-bold tracking-[0.15em] text-accent">MOTION GRAPHICS</span>
+              <span class="text-muted tracking-wide">Spec · Cosmos</span>
+            </div>
+            <h3 class="mt-[14px] text-[18px] font-semibold leading-tight">Cosmos — Inspiración cada mañana</h3>
+          </div>
+        </div>
+        <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
+          <div class="reel relative aspect-video overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
+            <video src="videos/horizontal-gemini.mp4" poster="videos/horizontal-gemini.jpg" title="Gemini — ¿Dónde es la cita?" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+            <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
+              <div class="absolute inset-0 bg-black/20"></div>
+              <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+            </div>
+            <button type="button" class="reel-fs absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/55 backdrop-blur border border-white/20 flex items-center justify-center text-white hover:bg-black/75 transition" aria-label="Ver en pantalla completa"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"/></svg></button>
+          </div>
+          <div class="px-5 pt-[22px] pb-[18px]">
+            <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-2 text-[10px] leading-none">
+              <span class="font-bold tracking-[0.15em] text-accent">MOTION GRAPHICS</span>
+              <span class="text-muted tracking-wide">Spec · Google Gemini</span>
+            </div>
+            <h3 class="mt-[14px] text-[18px] font-semibold leading-tight">Gemini — ¿Dónde es la cita?</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- VERTICAL (reels carousel) -->
+      <div data-view="vertical" class="video-view" hidden>
+      <div class="reels-viewport">
         <div class="reels-track">
           <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
             <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
@@ -366,6 +431,8 @@
             </div>
           </div>
         </div>
+      </div>
+      </div>
       </div>
     </div>
   </section>
@@ -647,6 +714,20 @@
       });
       video.addEventListener('ended', () => { video.currentTime = 0; });
     });
+
+    // Format toggle: horizontal videos (default) ⇄ vertical reels carousel.
+    const videoViews = document.querySelector('.video-views');
+    const formatButtons = [...document.querySelectorAll('[data-format]')];
+    formatButtons.forEach((btn) => btn.addEventListener('click', () => {
+      if (btn.getAttribute('aria-pressed') === 'true') return;
+      const format = btn.dataset.format;
+      reels.forEach((r) => r.querySelector('video').pause()); // don't leave a hidden video playing
+      videoViews.classList.add('has-switched');
+      videoViews.querySelectorAll('.video-view').forEach((view) => { view.hidden = view.dataset.view !== format; });
+      formatButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      // the carousel was hidden, so its phone scroll position couldn't be set on load
+      if (format === 'vertical') startReelsAtOriginals();
+    }));
   </script>
   <script>
     // Language toggle (ES ⇄ EN). Spanish is the source text in the HTML; this maps it to English.
@@ -673,6 +754,9 @@
       '3 Efectos Premium de Premiere': '3 Premium Effects in Premiere',
       'Combo de Fragmentos': 'Fragment Combo',
       'Top 5 Mejores Porteros': 'Top 5 Best Goalkeepers',
+      'Formato de vídeo': 'Video format',
+      'Cosmos — Inspiración cada mañana': 'Cosmos — Inspiration Every Morning',
+      'Gemini — ¿Dónde es la cita?': 'Gemini — Where Should We Go on a Date?',
       'CON QUIÉN TRABAJO': 'WHO I WORK WITH',
       'Trabajo con creadores de contenido y empresarios que quieren llevar su presencia en Redes Sociales al siguiente nivel.': 'I work with content creators and entrepreneurs who want to take their social media presence to the next level.',
       'ACADEMIA YOUTUBE': 'YOUTUBE ACADEMY',
