@@ -25,6 +25,7 @@ Portfolio web de Mario Paulo, editor de vídeo (@mariopaulovfx). Web estática d
 - `index.html`: toda la web (HTML + Tailwind por CDN + un `<style>` + dos `<script>` en línea).
 - `BACKGROUND/hero-bg.mp4` + `hero-bg.jpg` (poster): vídeo de fondo del hero.
 - `videos/reel-N.mp4` + `reel-N.jpg` (poster): reels verticales 9:16 del carrusel.
+- `videos/horizontal-<nombre>.mp4` + `.jpg` (poster): vídeos 16:9 de la vista horizontal.
 - `CLIENTES/<Nombre>.jpg`: fotos de clientes (también se usa la de Manuel de Leon en el caso de éxito).
 - `favicon.png`.
 
@@ -47,12 +48,16 @@ Secciones de `index.html`, en orden: menú flotante (`header`) → hero (vídeo 
   calcula meses automáticamente.
 - **Reels:** para añadir uno, copiar un bloque `.reel-card` existente. El JS duplica las tarjetas
   para el bucle infinito: no duplicarlas a mano. Siempre con poster y `preload="metadata"`.
+- **Formato de vídeos:** `#trabajos` tiene dos vistas, `data-view="horizontal"` (la
+  predeterminada) y `data-view="vertical"`. Para añadir un horizontal, copiar una tarjeta de la
+  cuadrícula horizontal. Ambas usan `.reel`/`.reel-card` y comparten la lógica de reproducción.
 - **Nombres de archivo:** sin tildes ni caracteres especiales (las rutas en el HTML usan `%20`
   para los espacios). Las tildes dan problemas en Git sobre macOS.
 
 ## Multimedia
 - Es una web con mucho vídeo: optimizar todo archivo nuevo antes de añadirlo (ffmpeg está instalado).
 - Reels: MP4 H.264, máx. 1080×1920, `-movflags +faststart`, objetivo ≤ ~5 MB.
+- Horizontales: 1920×1080 a 60 fps, H.264 CRF 23 desde el máster 4K, objetivo ≤ ~5 MB.
 - Vídeo de fondo: sin audio, lo más ligero posible (se ve desenfocado).
 - Posters e imágenes: JPG ≤ ~150 KB; fotos de clientes de unos 300×300 px.
 - No borrar ni sobrescribir assets existentes sin preguntar.
