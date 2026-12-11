@@ -26,6 +26,7 @@ Portfolio web de Mario Paulo, editor de vídeo (@mariopaulovfx). Web estática d
 - `BACKGROUND/hero-bg.mp4` + `hero-bg.jpg` (poster): vídeo de fondo del hero.
 - `videos/reel-N.mp4` + `reel-N.jpg` (poster): reels verticales 9:16 del carrusel.
 - `videos/horizontal-<nombre>.mp4` + `.jpg` (poster): vídeos 16:9 de la vista horizontal.
+- `videos/previews/<mismo nombre>.mp4`: vista previa de 4 s sin audio de cada vídeo.
 - `CLIENTES/<Nombre>.jpg`: fotos de clientes (también se usa la de Manuel de Leon en el caso de éxito).
 - `favicon.png`.
 
@@ -65,6 +66,9 @@ Secciones de `index.html`, en orden: menú flotante (`header`) → hero (vídeo 
 - Reels: MP4 H.264, máx. 1080×1920, `-movflags +faststart`, objetivo ≤ ~5 MB.
 - Horizontales: 1920×1080 a 60 fps, H.264 CRF 23 desde el máster 4K, objetivo ≤ ~5 MB.
 - Vídeos largos (más de 1 min): 1280×720, H.264 CRF 28, siempre por debajo de 50 MB.
+- Al añadir un vídeo, crear también su vista previa: 4 s sin audio de un tramo con movimiento,
+  verticales 360×640 y horizontales 854×480, H.264 CRF 28, y añadir en la tarjeta el
+  `<video class="reel-preview">` después del principal.
 - Vídeo de fondo: sin audio, lo más ligero posible (se ve desenfocado).
 - Posters e imágenes: JPG ≤ ~150 KB; fotos de clientes de unos 300×300 px.
 - No borrar ni sobrescribir assets existentes sin preguntar.
