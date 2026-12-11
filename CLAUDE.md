@@ -53,6 +53,10 @@ Secciones de `index.html`, en orden: menú flotante (`header`) → hero (vídeo 
   cuadrícula horizontal. Ambas usan `.reel`/`.reel-card` y comparten la lógica de reproducción.
   La primera tarjeta de la cuadrícula horizontal es la destacada (`md:col-span-2`) y su orden en
   el HTML define cuál sale en grande al cargar. Al seleccionar otra, el JS las intercambia.
+- **Hero:** la pastilla de avatares y las tarjetas de cifras (`.hero-stat`, con `data-count`) se
+  actualizan a mano cuando cambien las métricas de clientes.
+- **Contacto:** el correo aparece en `mailto:`, en `data-email` del botón `.copy-email` y en el
+  footer: si cambia, cambiarlo en los tres sitios.
 - **Nombres de archivo:** sin tildes ni caracteres especiales (las rutas en el HTML usan `%20`
   para los espacios). Las tildes dan problemas en Git sobre macOS.
 
