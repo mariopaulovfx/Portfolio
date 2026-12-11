@@ -127,6 +127,9 @@
     [data-view="horizontal"] > .reel-card { transition: box-shadow .35s ease; }
     [data-view="horizontal"] > .reel-card.is-flying { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
     html.light [data-view="horizontal"] > .reel-card.is-flying { box-shadow: 0 24px 50px rgb(0 0 0 / 0.18); }
+    /* Moving previews: a short muted loop over the poster while the card is on screen and its video hasn't started */
+    .reel-preview { opacity: 0; transition: opacity .45s ease; }
+    .reel-preview.is-on { opacity: 1; }
     /* .grid would otherwise override the hidden attribute */
     .video-view[hidden] { display: none !important; }
     /* after the first switch, the newly shown view fades in */
@@ -335,6 +338,7 @@
         <div class="reel-card md:col-span-2 rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
           <div class="reel relative aspect-video overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
             <video src="videos/horizontal-edificacion.mp4" poster="videos/horizontal-edificacion.jpg" title="Edificación — Manuel de León" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+            <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/horizontal-edificacion.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
               <div class="absolute inset-0 bg-black/20"></div>
               <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -352,6 +356,7 @@
         <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
           <div class="reel relative aspect-video overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
             <video src="videos/horizontal-cosmos.mp4" poster="videos/horizontal-cosmos.jpg" title="Cosmos — Inspiración cada mañana" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+            <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/horizontal-cosmos.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
               <div class="absolute inset-0 bg-black/20"></div>
               <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -369,6 +374,7 @@
         <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
           <div class="reel relative aspect-video overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
             <video src="videos/horizontal-gemini.mp4" poster="videos/horizontal-gemini.jpg" title="Gemini — ¿Dónde es la cita?" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+            <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/horizontal-gemini.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
               <div class="absolute inset-0 bg-black/20"></div>
               <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -392,6 +398,7 @@
           <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
             <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
               <video src="videos/reel-1.mp4" poster="videos/reel-1.jpg" title="Función Secreta de Gemini" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+              <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/reel-1.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
               <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
                 <div class="absolute inset-0 bg-black/20"></div>
                 <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -409,6 +416,7 @@
           <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
             <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
               <video src="videos/reel-2.mp4" poster="videos/reel-2.jpg" title="Haz videos sin salir en cámara" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+              <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/reel-2.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
               <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
                 <div class="absolute inset-0 bg-black/20"></div>
                 <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -426,6 +434,7 @@
           <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
             <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
               <video src="videos/reel-3.mp4" poster="videos/reel-3.jpg" title="3 Errores Como Editor de Video" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+              <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/reel-3.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
               <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
                 <div class="absolute inset-0 bg-black/20"></div>
                 <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -443,6 +452,7 @@
           <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
             <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
               <video src="videos/reel-4.mp4" poster="videos/reel-4.jpg" title="3 Efectos Premium de Premiere" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+              <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/reel-4.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
               <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
                 <div class="absolute inset-0 bg-black/20"></div>
                 <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -460,6 +470,7 @@
           <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
             <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
               <video src="videos/reel-5.mp4" poster="videos/reel-5.jpg" title="Combo de Fragmentos" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+              <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/reel-5.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
               <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
                 <div class="absolute inset-0 bg-black/20"></div>
                 <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -477,6 +488,7 @@
           <div class="reel-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
             <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
               <video src="videos/reel-6.mp4" poster="videos/reel-6.jpg" title="Top 5 Mejores Porteros" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+              <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/reel-6.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
               <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
                 <div class="absolute inset-0 bg-black/20"></div>
                 <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
@@ -717,7 +729,7 @@
     // inside one of the copies, we jump by exactly one set's width to the identical spot in the originals.
     const touchReels = matchMedia('(max-width: 767px), (hover: none)');
     const reelSetWidth = () => originalCards[0].offsetLeft - reelsTrack.firstElementChild.offsetLeft;
-    const anyReelPlaying = () => [...reelsTrack.querySelectorAll('video')].some((v) => !v.paused);
+    const anyReelPlaying = () => [...reelsTrack.querySelectorAll('video:not(.reel-preview)')].some((v) => !v.paused);
     const recenterReels = () => {
       if (!touchReels.matches || anyReelPlaying()) return;
       const w = reelSetWidth();
@@ -857,6 +869,37 @@
         horizontalGrid.classList.remove('is-swapping');
       });
       return true;
+    }
+
+    // Moving previews: each card loops a short muted clip (videos/previews/) while it's on screen, until its
+    // own video is played; they come back when the video ends. Skipped for reduced motion or data saving.
+    const previewsAllowed = !matchMedia('(prefers-reduced-motion: reduce)').matches
+      && !(navigator.connection && navigator.connection.saveData);
+    const previewBoxes = reels.filter((box) => box.querySelector('.reel-preview'));
+    const syncPreview = (box) => {
+      const preview = box.querySelector('.reel-preview');
+      const main = box.querySelector('video:not(.reel-preview)');
+      const show = previewsAllowed && box._inView && !document.hidden && main.paused && main.currentTime === 0;
+      if (show) {
+        preview.muted = true;
+        // only fade in if nothing hid it again while it was starting
+        preview.play().then(() => { if (!preview.paused) preview.classList.add('is-on'); }).catch(() => {});
+      } else {
+        preview.classList.remove('is-on');
+        preview.pause();
+      }
+    };
+    if (previewsAllowed && 'IntersectionObserver' in window) {
+      const previewObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        entry.target._inView = entry.isIntersecting;
+        syncPreview(entry.target);
+      }), { threshold: 0.35 });
+      previewBoxes.forEach((box) => {
+        const main = box.querySelector('video:not(.reel-preview)');
+        ['play', 'pause', 'ended'].forEach((evt) => main.addEventListener(evt, () => syncPreview(box)));
+        previewObserver.observe(box);
+      });
+      document.addEventListener('visibilitychange', () => previewBoxes.forEach(syncPreview));
     }
 
     // Format toggle: horizontal videos (default) ⇄ vertical reels carousel.
