@@ -51,6 +51,8 @@ Secciones de `index.html`, en orden: menú flotante (`header`) → hero (vídeo 
 - **Formato de vídeos:** `#trabajos` tiene dos vistas, `data-view="horizontal"` (la
   predeterminada) y `data-view="vertical"`. Para añadir un horizontal, copiar una tarjeta de la
   cuadrícula horizontal. Ambas usan `.reel`/`.reel-card` y comparten la lógica de reproducción.
+  La primera tarjeta de la cuadrícula horizontal es la destacada (`md:col-span-2`) y su orden en
+  el HTML define cuál sale en grande al cargar. Al seleccionar otra, el JS las intercambia.
 - **Nombres de archivo:** sin tildes ni caracteres especiales (las rutas en el HTML usan `%20`
   para los espacios). Las tildes dan problemas en Git sobre macOS.
 
