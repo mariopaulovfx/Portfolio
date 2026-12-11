@@ -123,6 +123,9 @@
       background-image: linear-gradient(to right, #2f9e5a, #2a7d4c);
       box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
     }
+    /* Horizontal view: a selected smaller card swaps places with the featured one, fading out and back in */
+    [data-view="horizontal"] > .reel-card { transition: opacity .22s ease; }
+    [data-view="horizontal"] > .reel-card.swap-fade { opacity: 0; }
     /* .grid would otherwise override the hidden attribute */
     .video-view[hidden] { display: none !important; }
     /* after the first switch, the newly shown view fades in */
@@ -688,7 +691,10 @@
     reels.forEach((box) => {
       const video = box.querySelector('video');
       const overlay = box.querySelector('.reel-overlay');
-      const toggle = () => (video.paused ? video.play() : video.pause());
+      const toggle = () => {
+        if (promoteToFeatured(box)) return; // smaller horizontal card: move it to the big spot instead
+        return video.paused ? video.play() : video.pause();
+      };
       box.addEventListener('click', () => {
         // In full screen the native controls handle play/pause; don't toggle again from the card
         if (document.fullscreenElement || document.webkitFullscreenElement || video.controls) return;
@@ -732,6 +738,41 @@
       });
       video.addEventListener('ended', () => { video.currentTime = 0; });
     });
+
+    // Horizontal view: the first card is the featured one (full row on tablet/desktop). Selecting a smaller
+    // card swaps it with the featured card (quick fade) and plays it there, big.
+    const SWAP_FADE_MS = 220;
+    const horizontalGrid = document.querySelector('[data-view="horizontal"]');
+    function promoteToFeatured(box) {
+      const card = box.closest('.reel-card');
+      const featured = horizontalGrid.firstElementChild;
+      if (card.parentElement !== horizontalGrid || card === featured || horizontalGrid.classList.contains('is-swapping')) return false;
+      // start playback right away, inside the click, so browsers allow it with sound; moving the element keeps it playing
+      box.querySelector('video').play().catch(() => {});
+      horizontalGrid.classList.add('is-swapping');
+      card.classList.add('swap-fade');
+      featured.classList.add('swap-fade');
+      setTimeout(() => {
+        const spot = document.createComment('');
+        card.replaceWith(spot);
+        featured.before(card);
+        spot.replaceWith(featured);
+        featured.classList.remove('md:col-span-2');
+        card.classList.add('md:col-span-2');
+        requestAnimationFrame(() => {
+          card.classList.remove('swap-fade');
+          featured.classList.remove('swap-fade');
+          horizontalGrid.classList.remove('is-swapping');
+        });
+        // bring the big player into view (below the floating nav) if it isn't already
+        const top = card.getBoundingClientRect().top;
+        if (top < 90 || top > window.innerHeight * 0.4) {
+          const maxY = document.documentElement.scrollHeight - window.innerHeight;
+          smoothScrollTo(Math.min(Math.max(top + window.scrollY - 100, 0), maxY), 700);
+        }
+      }, SWAP_FADE_MS);
+      return true;
+    }
 
     // Format toggle: horizontal videos (default) ⇄ vertical reels carousel.
     const videoViews = document.querySelector('.video-views');
