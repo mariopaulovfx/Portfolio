@@ -123,9 +123,10 @@
       background-image: linear-gradient(to right, #2f9e5a, #2a7d4c);
       box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
     }
-    /* Horizontal view: a selected smaller card swaps places with the featured one, fading out and back in */
-    [data-view="horizontal"] > .reel-card { transition: opacity .22s ease; }
-    [data-view="horizontal"] > .reel-card.swap-fade { opacity: 0; }
+    /* Horizontal view: while a selected card glides into the featured spot, both cards get a lifted shadow */
+    [data-view="horizontal"] > .reel-card { transition: box-shadow .35s ease; }
+    [data-view="horizontal"] > .reel-card.is-flying { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+    html.light [data-view="horizontal"] > .reel-card.is-flying { box-shadow: 0 24px 50px rgb(0 0 0 / 0.18); }
     /* .grid would otherwise override the hidden attribute */
     .video-view[hidden] { display: none !important; }
     /* after the first switch, the newly shown view fades in */
@@ -290,7 +291,7 @@
 
       <div data-reveal style="--reveal-delay: 150ms" class="video-views mt-10 md:mt-[74px]">
       <!-- HORIZONTAL (default view) -->
-      <div data-view="horizontal" class="video-view grid grid-cols-1 md:grid-cols-2 gap-[14px] sm:gap-4 lg:gap-6">
+      <div data-view="horizontal" class="video-view relative grid grid-cols-1 md:grid-cols-2 gap-[14px] sm:gap-4 lg:gap-6">
         <!-- featured: spans the full row -->
         <div class="reel-card md:col-span-2 rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
           <div class="reel relative aspect-video overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
@@ -740,8 +741,11 @@
     });
 
     // Horizontal view: the first card is the featured one (full row on tablet/desktop). Selecting a smaller
-    // card swaps it with the featured card (quick fade) and plays it there, big.
-    const SWAP_FADE_MS = 220;
+    // card swaps it with the featured card and plays it there, big. The two cards glide to their new spots:
+    // their real position and width are animated (not a scaled snapshot), so the video and text never distort.
+    const SWAP_MS = 750;
+    const SWAP_EASE = 'cubic-bezier(.65, 0, .25, 1)';
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const horizontalGrid = document.querySelector('[data-view="horizontal"]');
     function promoteToFeatured(box) {
       const card = box.closest('.reel-card');
@@ -749,28 +753,59 @@
       if (card.parentElement !== horizontalGrid || card === featured || horizontalGrid.classList.contains('is-swapping')) return false;
       // start playback right away, inside the click, so browsers allow it with sound; moving the element keeps it playing
       box.querySelector('video').play().catch(() => {});
+
+      const moving = [card, featured];
+      const boxOf = (el) => {
+        const g = horizontalGrid.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height };
+      };
+      const from = moving.map(boxOf);
+      // swap them in the DOM: this is the final layout
+      const mark = document.createComment('');
+      card.replaceWith(mark);
+      featured.before(card);
+      mark.replaceWith(featured);
+      featured.classList.remove('md:col-span-2');
+      card.classList.add('md:col-span-2');
+      const to = moving.map(boxOf);
+
+      // bring the big player into view (below the floating nav) while the cards move
+      const bigTop = horizontalGrid.getBoundingClientRect().top + to[0].y;
+      if (bigTop < 90 || bigTop > window.innerHeight * 0.4) {
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        smoothScrollTo(Math.min(Math.max(bigTop + window.scrollY - 100, 0), maxY), SWAP_MS);
+      }
+      if (reduceMotion.matches) return true;
+
+      // each card flies from its old box to its new one; an empty stand-in holds its new grid cell meanwhile
       horizontalGrid.classList.add('is-swapping');
-      card.classList.add('swap-fade');
-      featured.classList.add('swap-fade');
-      setTimeout(() => {
-        const spot = document.createComment('');
-        card.replaceWith(spot);
-        featured.before(card);
-        spot.replaceWith(featured);
-        featured.classList.remove('md:col-span-2');
-        card.classList.add('md:col-span-2');
-        requestAnimationFrame(() => {
-          card.classList.remove('swap-fade');
-          featured.classList.remove('swap-fade');
-          horizontalGrid.classList.remove('is-swapping');
+      const spots = moving.map((el, i) => {
+        const spot = document.createElement('div');
+        if (el === card) spot.className = 'md:col-span-2';
+        spot.style.height = `${to[i].h}px`;
+        el.before(spot);
+        el.classList.add('is-flying');
+        // above the other cards' z-10 full-screen buttons; the selected card flies over the featured one
+        Object.assign(el.style, { position: 'absolute', left: `${from[i].x}px`, top: `${from[i].y}px`, width: `${from[i].w}px`, zIndex: el === card ? '21' : '20' });
+        return spot;
+      });
+      const flights = moving.map((el, i) => el.animate(
+        [
+          { left: `${from[i].x}px`, top: `${from[i].y}px`, width: `${from[i].w}px` },
+          { left: `${to[i].x}px`, top: `${to[i].y}px`, width: `${to[i].w}px` },
+        ],
+        { duration: SWAP_MS, easing: SWAP_EASE, fill: 'forwards' },
+      ));
+      Promise.all(flights.map((f) => f.finished)).finally(() => {
+        moving.forEach((el) => {
+          el.classList.remove('is-flying');
+          el.style.position = el.style.left = el.style.top = el.style.width = el.style.zIndex = '';
         });
-        // bring the big player into view (below the floating nav) if it isn't already
-        const top = card.getBoundingClientRect().top;
-        if (top < 90 || top > window.innerHeight * 0.4) {
-          const maxY = document.documentElement.scrollHeight - window.innerHeight;
-          smoothScrollTo(Math.min(Math.max(top + window.scrollY - 100, 0), maxY), 700);
-        }
-      }, SWAP_FADE_MS);
+        flights.forEach((f) => f.cancel());
+        spots.forEach((s) => s.remove());
+        horizontalGrid.classList.remove('is-swapping');
+      });
       return true;
     }
 
