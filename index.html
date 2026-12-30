@@ -115,6 +115,19 @@
       .reels-track .reel-card { scroll-snap-align: start; }
       .reels-track .reel-card[data-clone="before"] { display: block; } /* lets swiping left loop too */
     }
+    /* Concept ads: swipeable row on phones, three columns from tablets up */
+    .ads-row {
+      display: flex; gap: 14px;
+      overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+      margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding-left: 16px;
+    }
+    .ads-row::-webkit-scrollbar { display: none; }
+    .ads-row .ad-card { flex: 0 0 74%; scroll-snap-align: start; }
+    @media (min-width: 768px) {
+      .ads-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin: 0; padding: 0; }
+      .ads-row.mt-10 { margin-top: 74px; }
+    }
+    @media (min-width: 1024px) { .ads-row { gap: 24px; } }
     /* Video format toggle (horizontal ⇄ vertical): the active option gets the green pill */
     .format-btn { color: rgb(255 255 255 / 0.55); transition: color .2s, box-shadow .2s, background-color .2s; }
     .format-btn:hover { color: #fff; }
@@ -506,6 +519,83 @@
         </div>
       </div>
       </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT ADS (personal projects with made-up brands; kept apart from the client work above) -->
+  <section id="anuncios" data-nav="trabajos" class="scroll-mt-[110px] bg-black px-4 pb-20 md:pb-[131px]">
+    <div class="max-w-6xl mx-auto">
+      <div data-reveal class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <p class="text-[10px] font-bold tracking-[0.25em] text-accent">PROYECTOS PERSONALES</p>
+          <h2 class="mt-5 md:mt-[30px] text-[42px] md:text-[60px] font-bold tracking-[-0.05em] leading-none">Anuncios de muestra</h2>
+        </div>
+        <p class="max-w-[420px] md:text-right text-[14px] leading-[22.5px] text-muted">Tres marcas inventadas para mostrar cómo hago un anuncio completo, del guion a la voz, con After Effects y Claude Code. No son trabajo para clientes.</p>
+      </div>
+
+      <div data-reveal style="--reveal-delay: 150ms" class="ads-row mt-10 md:mt-[74px]">
+        <div class="reel-card ad-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
+          <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
+            <video src="videos/anuncio-norte.mp4" poster="videos/anuncio-norte.jpg" title="Norte — Termo para todo el día" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+            <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/anuncio-norte.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
+              <div class="absolute inset-0 bg-black/20"></div>
+              <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+            </div>
+            <button type="button" class="reel-fs absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/55 backdrop-blur border border-white/20 flex items-center justify-center text-white hover:bg-black/75 transition" aria-label="Ver en pantalla completa"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"/></svg></button>
+          </div>
+          <div class="px-5 pt-[22px] pb-[20px]">
+            <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-2 text-[10px] leading-none">
+              <span class="font-bold tracking-[0.15em] text-accent">PRODUCTO EN 3D</span>
+              <span class="text-muted tracking-wide">Concept ad</span>
+            </div>
+            <h3 class="mt-[14px] text-[16px] font-semibold leading-tight">Norte — Termo para todo el día</h3>
+            <p class="mt-2 text-[13px] leading-[20px] text-muted">Venta directa: producto en 3D, texto grande y cortes rápidos.</p>
+          </div>
+        </div>
+        <div class="reel-card ad-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
+          <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
+            <video src="videos/anuncio-pipbill-b.mp4" poster="videos/anuncio-pipbill-b.jpg" title="Pipbill — App para cobrar facturas" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+            <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/anuncio-pipbill.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
+              <div class="absolute inset-0 bg-black/20"></div>
+              <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+            </div>
+            <button type="button" class="reel-fs absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/55 backdrop-blur border border-white/20 flex items-center justify-center text-white hover:bg-black/75 transition" aria-label="Ver en pantalla completa"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"/></svg></button>
+          </div>
+          <div class="px-5 pt-[22px] pb-[20px]">
+            <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-2 text-[10px] leading-none">
+              <span class="font-bold tracking-[0.15em] text-accent">MOTION GRAPHICS</span>
+              <span class="text-muted tracking-wide">Concept ad</span>
+            </div>
+            <h3 class="mt-[14px] text-[16px] font-semibold leading-tight">Pipbill — App para cobrar facturas</h3>
+            <p class="mt-2 text-[13px] leading-[20px] text-muted">El mismo anuncio con tres inicios distintos, listo para pruebas A/B.</p>
+            <div class="ad-hooks mt-4 flex items-center gap-3">
+              <span class="text-[12px] text-muted">Elige el gancho</span>
+              <div class="video-format inline-flex p-1 gap-1 rounded-full border border-white/15 bg-white/[0.04]" role="group" aria-label="Elige el gancho"><button type="button" data-hook="videos/anuncio-pipbill-a" aria-pressed="false" aria-label="Gancho A" class="format-btn w-8 h-8 rounded-full text-[12px] font-semibold">A</button><button type="button" data-hook="videos/anuncio-pipbill-b" aria-pressed="true" aria-label="Gancho B" class="format-btn w-8 h-8 rounded-full text-[12px] font-semibold">B</button><button type="button" data-hook="videos/anuncio-pipbill-c" aria-pressed="false" aria-label="Gancho C" class="format-btn w-8 h-8 rounded-full text-[12px] font-semibold">C</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="reel-card ad-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
+          <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
+            <video src="videos/anuncio-lentawear.mp4" poster="videos/anuncio-lentawear.jpg" title="Lentawear — Ropa para moverse con calma" preload="metadata" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+            <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/anuncio-lentawear.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <div class="reel-overlay absolute inset-0 pointer-events-none transition-opacity duration-300">
+              <div class="absolute inset-0 bg-black/20"></div>
+              <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#22c55e]/70 backdrop-blur flex items-center justify-center"><svg class="w-4 h-4 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+            </div>
+            <button type="button" class="reel-fs absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/55 backdrop-blur border border-white/20 flex items-center justify-center text-white hover:bg-black/75 transition" aria-label="Ver en pantalla completa"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3"/></svg></button>
+          </div>
+          <div class="px-5 pt-[22px] pb-[20px]">
+            <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-2 text-[10px] leading-none">
+              <span class="font-bold tracking-[0.15em] text-accent">ESTILO DE VIDA</span>
+              <span class="text-muted tracking-wide">Concept ad</span>
+            </div>
+            <h3 class="mt-[14px] text-[16px] font-semibold leading-tight">Lentawear — Ropa para moverse con calma</h3>
+            <p class="mt-2 text-[13px] leading-[20px] text-muted">Tomas de archivo con un solo color, ritmo lento y voz en off.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -915,6 +1005,23 @@
       // the carousel was hidden, so its phone scroll position couldn't be set on load
       if (format === 'vertical') startReelsAtOriginals();
     }));
+
+    // Concept ads: the A/B/C buttons load the same ad with a different opening hook and play it.
+    document.querySelectorAll('.ad-hooks').forEach((group) => {
+      const video = group.closest('.reel-card').querySelector('video:not(.reel-preview)');
+      const buttons = [...group.querySelectorAll('[data-hook]')];
+      buttons.forEach((btn) => btn.addEventListener('click', () => {
+        const src = `${btn.dataset.hook}.mp4`;
+        if (video.getAttribute('src') !== src) {
+          video.pause();
+          video.poster = `${btn.dataset.hook}.jpg`;
+          video.src = src;
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        }
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }));
+    });
   </script>
   <script>
     // Language toggle (ES ⇄ EN). Spanish is the source text in the HTML; this maps it to English.
@@ -950,6 +1057,21 @@
       'Combo de Fragmentos': 'Fragment Combo',
       'Top 5 Mejores Porteros': 'Top 5 Best Goalkeepers',
       'Formato de vídeo': 'Video format',
+      'PROYECTOS PERSONALES': 'PERSONAL PROJECTS',
+      'Anuncios de muestra': 'Concept ads',
+      'Tres marcas inventadas para mostrar cómo hago un anuncio completo, del guion a la voz, con After Effects y Claude Code. No son trabajo para clientes.': 'Three made-up brands that show how I make a complete ad, from script to voice-over, with After Effects and Claude Code. Not client work.',
+      'PRODUCTO EN 3D': '3D PRODUCT',
+      'ESTILO DE VIDA': 'LIFESTYLE',
+      'Norte — Termo para todo el día': 'Norte — One Bottle, All Day',
+      'Pipbill — App para cobrar facturas': 'Pipbill — An App for Unpaid Invoices',
+      'Lentawear — Ropa para moverse con calma': 'Lentawear — Activewear for Slow Days',
+      'Venta directa: producto en 3D, texto grande y cortes rápidos.': 'Direct response: 3D product, big type and fast cuts.',
+      'El mismo anuncio con tres inicios distintos, listo para pruebas A/B.': 'One ad with three different openings, ready for A/B testing.',
+      'Tomas de archivo con un solo color, ritmo lento y voz en off.': 'Stock footage with one unified grade, a slow pace and voice-over.',
+      'Elige el gancho': 'Pick a hook',
+      'Gancho A': 'Hook A',
+      'Gancho B': 'Hook B',
+      'Gancho C': 'Hook C',
       'MARCA PERSONAL': 'PERSONAL BRAND',
       'Edificación — Manuel de León': 'Authority Film — Manuel de León',
       'Cosmos — Inspiración cada mañana': 'Cosmos — Inspiration Every Morning',
