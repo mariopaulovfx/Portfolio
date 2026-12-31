@@ -115,19 +115,20 @@
       .reels-track .reel-card { scroll-snap-align: start; }
       .reels-track .reel-card[data-clone="before"] { display: block; } /* lets swiping left loop too */
     }
-    /* Concept ads: swipeable row on phones, three columns from tablets up */
-    .ads-row {
+    /* Concept ads: swipeable row on phones, three columns from tablets up.
+       Never name classes "ad-*" or "ads-*": ad blockers hide them (EasyList has .ads-row and .ad-card). */
+    .concept-row {
       display: flex; gap: 14px;
       overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
       margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding-left: 16px;
     }
-    .ads-row::-webkit-scrollbar { display: none; }
-    .ads-row .ad-card { flex: 0 0 74%; scroll-snap-align: start; }
+    .concept-row::-webkit-scrollbar { display: none; }
+    .concept-row .concept-card { flex: 0 0 74%; scroll-snap-align: start; }
     @media (min-width: 768px) {
-      .ads-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin: 0; padding: 0; }
-      .ads-row.mt-10 { margin-top: 74px; }
+      .concept-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin: 0; padding: 0; }
+      .concept-row.mt-10 { margin-top: 74px; }
     }
-    @media (min-width: 1024px) { .ads-row { gap: 24px; } }
+    @media (min-width: 1024px) { .concept-row { gap: 24px; } }
     /* Video format toggle (horizontal ⇄ vertical): the active option gets the green pill */
     .format-btn { color: rgb(255 255 255 / 0.55); transition: color .2s, box-shadow .2s, background-color .2s; }
     .format-btn:hover { color: #fff; }
@@ -534,8 +535,8 @@
         <p class="max-w-[420px] md:text-right text-[14px] leading-[22.5px] text-muted">Tres marcas inventadas para mostrar cómo hago un anuncio completo, del guion a la voz, con After Effects y Claude Code. No son trabajo para clientes.</p>
       </div>
 
-      <div data-reveal style="--reveal-delay: 150ms" class="ads-row mt-10 md:mt-[74px]">
-        <div class="reel-card ad-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
+      <div data-reveal style="--reveal-delay: 150ms" class="concept-row mt-10 md:mt-[74px]">
+        <div class="reel-card concept-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
           <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
             <video src="videos/anuncio-norte.mp4" poster="videos/anuncio-norte.jpg" title="Norte — Termo para todo el día" preload="none" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
             <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/anuncio-norte.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -554,7 +555,7 @@
             <p class="mt-2 text-[13px] leading-[20px] text-muted">Venta directa: producto en 3D, texto grande y cortes rápidos.</p>
           </div>
         </div>
-        <div class="reel-card ad-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
+        <div class="reel-card concept-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
           <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
             <video src="videos/anuncio-pipbill-b.mp4" poster="videos/anuncio-pipbill-b.jpg" title="Pipbill — App para cobrar facturas" preload="none" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
             <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/anuncio-pipbill.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -571,13 +572,13 @@
             </div>
             <h3 class="mt-[14px] text-[16px] font-semibold leading-tight">Pipbill — App para cobrar facturas</h3>
             <p class="mt-2 text-[13px] leading-[20px] text-muted">El mismo anuncio con tres inicios distintos, listo para pruebas A/B.</p>
-            <div class="ad-hooks mt-4 flex items-center gap-3">
+            <div class="hook-picker mt-4 flex items-center gap-3">
               <span class="text-[12px] text-muted">Elige el gancho</span>
               <div class="video-format inline-flex p-1 gap-1 rounded-full border border-white/15 bg-white/[0.04]" role="group" aria-label="Elige el gancho"><button type="button" data-hook="videos/anuncio-pipbill-a" aria-pressed="false" aria-label="Gancho A" class="format-btn w-8 h-8 rounded-full text-[12px] font-semibold">A</button><button type="button" data-hook="videos/anuncio-pipbill-b" aria-pressed="true" aria-label="Gancho B" class="format-btn w-8 h-8 rounded-full text-[12px] font-semibold">B</button><button type="button" data-hook="videos/anuncio-pipbill-c" aria-pressed="false" aria-label="Gancho C" class="format-btn w-8 h-8 rounded-full text-[12px] font-semibold">C</button></div>
             </div>
           </div>
         </div>
-        <div class="reel-card ad-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
+        <div class="reel-card concept-card rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0f0f0f]">
           <div class="reel relative aspect-[9/16] overflow-hidden bg-black cursor-pointer" role="button" tabindex="0" aria-label="Reproducir vídeo">
             <video src="videos/anuncio-lentawear.mp4" poster="videos/anuncio-lentawear.jpg" title="Lentawear — Ropa para moverse con calma" preload="none" playsinline class="absolute inset-0 w-full h-full object-cover"></video>
             <video class="reel-preview absolute inset-0 w-full h-full object-cover pointer-events-none" src="videos/previews/anuncio-lentawear.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -1007,7 +1008,7 @@
     }));
 
     // Concept ads: the A/B/C buttons load the same ad with a different opening hook and play it.
-    document.querySelectorAll('.ad-hooks').forEach((group) => {
+    document.querySelectorAll('.hook-picker').forEach((group) => {
       const video = group.closest('.reel-card').querySelector('video:not(.reel-preview)');
       const buttons = [...group.querySelectorAll('[data-hook]')];
       buttons.forEach((btn) => btn.addEventListener('click', () => {
